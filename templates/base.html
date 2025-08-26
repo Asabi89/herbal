@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="{% if LANGUAGE_CODE == 'fr' %}fr{% else %}en{% endif %}" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}Natural herbs, tisanes, oils and powders from Benin. 100% natural, organic products for wellness.{% endblock %}">
+    
+    <title>{% block title %}NaturalBio - Natural Herbs & Wellness{% endblock %}</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#2E7D32',
+                            600: '#1B5E20'
+                        },
+                        accent: '#A5D6A7',
+                        neutral: {
+                            100: '#F1F5F9',
+                            900: '#0F172A'
+                        },
+                        success: '#16A34A',
+                        warning: '#F59E0B',
+                        danger: '#DC2626'
+                    },
+                    fontFamily: {
+                        'heading': ['Poppins', 'Inter', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="min-h-full bg-white font-body text-neutral-900 antialiased">
+    <!-- Language Switch -->
+    <div class="bg-neutral-100 py-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-end space-x-4 text-sm">
+                <a href="?lang=fr" class="text-neutral-900 hover:text-primary transition-colors {% if LANGUAGE_CODE == 'fr' %}font-medium{% endif %}">
+                    Français
+                </a>
+                <a href="?lang=en" class="text-neutral-900 hover:text-primary transition-colors {% if LANGUAGE_CODE == 'en' %}font-medium{% endif %}">
+                    English
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-neutral-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="/" class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl md:text-xl text-lg font-heading font-bold text-neutral-900">
+                            <span class="hidden sm:flex sm:flex-col sm:leading-tight">
+                                <span>NaturalBio</span>
+                                <span class="text-xs font-normal text-neutral-600 -mt-1">ressources</span>
+                            </span>
+                            <span class="sm:hidden">NaturalBio</span>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="{% url 'home' %}" class="text-neutral-900 hover:text-primary transition-colors font-medium">Home</a>
+                    <div class="relative group">
+                        <a href="{% url 'shop' %}" class="text-neutral-900 hover:text-primary transition-colors font-medium flex items-center">
+                            Shop <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </a>
+                        <!-- Dropdown would go here -->
+                    </div>
+                    <a href="{% url 'about' %}" class="text-neutral-900 hover:text-primary transition-colors font-medium">About</a>
+                    <a href="{% url 'blog' %}" class="text-neutral-900 hover:text-primary transition-colors font-medium">Blog</a>
+                    <a href="{% url 'contact' %}" class="text-neutral-900 hover:text-primary transition-colors font-medium">Contact</a>
+                </nav>
+
+                <!-- Search Bar -->
+                <div class="hidden md:flex items-center flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="search" placeholder="Search natural herbs..." 
+                               class="w-full px-4 py-2 pl-10 pr-4 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center">
+                            <i class="fas fa-search text-neutral-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center space-x-4">
+                    <!-- Desktop buttons -->
+                    <button onclick="toggleAuthModal()" class="hidden md:flex text-neutral-900 hover:text-primary transition-colors">
+                        <i class="far fa-user text-lg"></i>
+                    </button>
+                    <a href="{% url 'wishlist' %}" class="hidden md:flex text-neutral-900 hover:text-primary transition-colors relative">
+                        <i class="far fa-heart text-lg"></i>
+                        <span class="absolute -top-2 -right-2 bg-danger text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </a>
+                    
+                    <!-- Cart button (visible on all screens) -->
+                    <button onclick="toggleCartSidebar()" class="text-neutral-900 hover:text-primary transition-colors relative">
+                        <i class="fas fa-shopping-bag text-lg"></i>
+                        <span class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">2</span>
+                    </button>
+                    
+                    <!-- Mobile-only buttons -->
+                    <button onclick="toggleMobileSearch()" class="md:hidden text-neutral-900 hover:text-primary transition-colors">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button onclick="toggleMobileSidebar()" class="md:hidden text-neutral-900 hover:text-primary transition-colors">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Search -->
+        <div id="mobile-search" class="md:hidden border-t border-neutral-100 p-4 hidden">
+            <div class="relative">
+                <input type="search" placeholder="Search natural herbs..." 
+                       class="w-full px-4 py-2 pl-10 pr-4 rounded-lg border border-neutral-300 focus:ring-2 focus:ring-primary focus:border-transparent">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center">
+                    <i class="fas fa-search text-neutral-400"></i>
+                </div>
+                <button onclick="toggleMobileSearch()" class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                    <i class="fas fa-times text-neutral-400"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar -->
+    <div id="mobile-sidebar" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-black/50" onclick="toggleMobileSidebar()"></div>
+        
+        <!-- Sidebar -->
+        <div class="fixed right-0 top-0 h-full w-80 max-w-sm bg-white shadow-xl">
+            <div class="flex flex-col h-full">
+                <!-- Header -->
+                <div class="flex items-center justify-between p-6 border-b border-neutral-200">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-sm"></i>
+                        </div>
+                        <span class="text-lg font-heading font-bold text-neutral-900">NaturalBio</span>
+                    </div>
+                    <button onclick="toggleMobileSidebar()" class="text-neutral-600 hover:text-neutral-900 transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Menu Items -->
+                <div class="flex-1 overflow-y-auto p-6">
+                    <!-- User Account -->
+                    <div class="mb-6">
+                        <button onclick="toggleAuthModal(); toggleMobileSidebar();" class="w-full flex items-center space-x-3 p-3 bg-neutral-50 rounded-lg mb-4 hover:bg-neutral-100 transition-colors">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
+                                <i class="far fa-user text-primary text-lg"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-sm font-medium text-neutral-900">My Account</p>
+                                <p class="text-xs text-neutral-600">Sign in or create account</p>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="space-y-3 mb-6">
+                        <a href="{% url 'wishlist' %}" class="flex items-center justify-between p-3 hover:bg-neutral-50 rounded-lg transition-colors">
+                            <div class="flex items-center space-x-3">
+                                <i class="far fa-heart text-neutral-600"></i>
+                                <span class="font-medium text-neutral-900">Wishlist</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="bg-danger text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                                <i class="fas fa-chevron-right text-neutral-400 text-sm"></i>
+                            </div>
+                        </a>
+                        
+                        <a href="{% url 'orders' %}" class="flex items-center justify-between p-3 hover:bg-neutral-50 rounded-lg transition-colors">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-box text-neutral-600"></i>
+                                <span class="font-medium text-neutral-900">My Orders</span>
+                            </div>
+                            <i class="fas fa-chevron-right text-neutral-400 text-sm"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <div class="border-t border-neutral-200 pt-6">
+                        <h3 class="text-sm font-semibold text-neutral-900 mb-3">Browse</h3>
+                        <div class="space-y-2">
+                            <a href="/" class="block py-2 text-neutral-700 hover:text-primary transition-colors">Home</a>
+                            <a href="/shop" class="block py-2 text-neutral-700 hover:text-primary transition-colors">Shop All Products</a>
+                            <a href="/about" class="block py-2 text-neutral-700 hover:text-primary transition-colors">About</a>
+                            <a href="{% url 'blog' %}" class="block py-2 text-neutral-700 hover:text-primary transition-colors">Blog</a>
+                            <a href="/contact" class="block py-2 text-neutral-700 hover:text-primary transition-colors">Contact</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Support -->
+                    <div class="border-t border-neutral-200 pt-6 mt-6">
+                        <h3 class="text-sm font-semibold text-neutral-900 mb-3">Support</h3>
+                        <div class="space-y-3">
+                            <a href="{% url 'faq' %}" class="flex items-center space-x-3 text-neutral-700 hover:text-primary transition-colors">
+                            <i class="fas fa-question-circle text-sm"></i>
+                            <span>FAQ</span>
+                            </a>
+                            <a href="/contact" class="flex items-center space-x-3 text-neutral-700 hover:text-primary transition-colors">
+                                <i class="fas fa-headset text-sm"></i>
+                                <span>Customer Service</span>
+                            </a>
+                            <a href="tel:+229XXXXXXXX" class="flex items-center space-x-3 text-neutral-700 hover:text-primary transition-colors">
+                                <i class="fas fa-phone text-sm"></i>
+                                <span>+229 XX XX XX XX</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Footer -->
+                <div class="border-t border-neutral-200 p-6">
+                    <div class="text-center">
+                        <div class="flex items-center justify-center space-x-2 mb-3">
+                            <div class="w-6 h-6 bg-primary rounded-full flex items-center justify-center">
+                                <i class="fas fa-leaf text-white text-xs"></i>
+                            </div>
+                            <span class="text-sm font-heading font-bold text-neutral-900">NaturalBio</span>
+                        </div>
+                        <p class="text-xs text-neutral-600">Premium natural herbs & wellness</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-black/50" onclick="toggleCartSidebar()"></div>
+        
+        <!-- Sidebar -->
+        <div class="fixed right-0 top-0 h-full w-96 max-w-sm bg-white shadow-xl">
+            <div class="flex flex-col h-full">
+                <!-- Header -->
+                <div class="flex items-center justify-between p-6 border-b border-neutral-200">
+                    <h2 class="text-lg font-heading font-semibold text-neutral-900">Shopping Cart</h2>
+                    <button onclick="toggleCartSidebar()" class="text-neutral-600 hover:text-neutral-900 transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Cart Items -->
+                <div class="flex-1 overflow-y-auto p-6">
+                    <!-- Sample Cart Item 1 -->
+                    <div class="flex items-center space-x-4 mb-6 pb-6 border-b border-neutral-100">
+                        <div class="w-16 h-16 bg-neutral-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-leaf text-primary text-lg"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-neutral-900 text-sm">Moringa Powder</h3>
+                            <p class="text-xs text-neutral-600">100g - Organic</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center space-x-2">
+                                    <button class="w-6 h-6 rounded-full border border-neutral-300 flex items-center justify-center hover:bg-neutral-50">
+                                        <i class="fas fa-minus text-xs"></i>
+                                    </button>
+                                    <span class="text-sm font-medium">1</span>
+                                    <button class="w-6 h-6 rounded-full border border-neutral-300 flex items-center justify-center hover:bg-neutral-50">
+                                        <i class="fas fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-primary">8,000 XOF</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="text-neutral-400 hover:text-danger transition-colors">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Sample Cart Item 2 -->
+                    <div class="flex items-center space-x-4 mb-6 pb-6 border-b border-neutral-100">
+                        <div class="w-16 h-16 bg-neutral-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-mug-hot text-primary text-lg"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-neutral-900 text-sm">Digestive Tisane</h3>
+                            <p class="text-xs text-neutral-600">50g - Herbal Blend</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center space-x-2">
+                                    <button class="w-6 h-6 rounded-full border border-neutral-300 flex items-center justify-center hover:bg-neutral-50">
+                                        <i class="fas fa-minus text-xs"></i>
+                                    </button>
+                                    <span class="text-sm font-medium">1</span>
+                                    <button class="w-6 h-6 rounded-full border border-neutral-300 flex items-center justify-center hover:bg-neutral-50">
+                                        <i class="fas fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-primary">6,500 XOF</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="text-neutral-400 hover:text-danger transition-colors">
+                            <i class="fas fa-trash text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Empty State (show when no items) -->
+                    <!-- <div class="text-center py-8">
+                        <i class="fas fa-shopping-bag text-neutral-300 text-4xl mb-4"></i>
+                        <p class="text-neutral-600 mb-2">Your cart is empty</p>
+                        <p class="text-neutral-500 text-sm">Add some products to get started</p>
+                    </div> -->
+                </div>
+                
+                <!-- Footer -->
+                <div class="border-t border-neutral-200 p-6">
+                    <!-- Cart Summary -->
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-neutral-600">Subtotal</span>
+                            <span class="font-medium">14,500 XOF</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm">
+                            <span class="text-neutral-600">Shipping</span>
+                            <span class="font-medium">2,000 XOF</span>
+                        </div>
+                        <div class="border-t border-neutral-200 pt-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-semibold">Total</span>
+                                <span class="font-bold text-lg text-primary">16,500 XOF</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="space-y-3">
+                        <a href="{% url 'cart' %}" class="w-full bg-neutral-100 text-neutral-900 font-semibold py-3 rounded-lg hover:bg-neutral-200 transition-colors text-center block">
+                            View Cart
+                        </a>
+                        <a href="{% url 'checkout' %}" class="w-full bg-primary text-white font-semibold py-3 rounded-lg hover:bg-primary-600 transition-colors text-center block">
+                            Checkout
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-black/50" onclick="toggleAuthModal()"></div>
+        
+        <!-- Modal -->
+        <div class="fixed inset-0 flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-auto my-8">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between p-6 border-b border-neutral-200">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-sm"></i>
+                        </div>
+                        <span class="text-lg font-heading font-bold text-neutral-900">NaturalBio</span>
+                    </div>
+                    <button onclick="toggleAuthModal()" class="text-neutral-600 hover:text-neutral-900 transition-colors">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="flex border-b border-neutral-200">
+                    <button onclick="switchAuthTab('login')" id="login-tab" class="flex-1 py-4 px-6 text-center font-medium transition-colors border-b-2 border-primary text-primary">
+                        Sign In
+                    </button>
+                    <button onclick="switchAuthTab('signup')" id="signup-tab" class="flex-1 py-4 px-6 text-center font-medium transition-colors border-b-2 border-transparent text-neutral-600 hover:text-neutral-900">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- Modal Content -->
+                <div class="p-6">
+                    <!-- Login Form -->
+                    <div id="login-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-neutral-700 mb-2">Email Address</label>
+                            <input type="email" placeholder="Enter your email" 
+                                   class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-neutral-700 mb-2">Password</label>
+                            <input type="password" placeholder="Enter your password" 
+                                   class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="w-4 h-4 text-primary border-neutral-300 rounded focus:ring-primary">
+                                <span class="ml-2 text-sm text-neutral-600">Remember me</span>
+                            </label>
+                            <button class="text-sm text-primary hover:text-primary-600">Forgot password?</button>
+                        </div>
+                        <button class="w-full bg-primary hover:bg-primary-600 text-white font-semibold py-3 rounded-lg transition-colors">
+                            Sign In
+                        </button>
+                    </div>
+
+                    <!-- Signup Form -->
+                    <div id="signup-form" class="hidden space-y-4">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-sm font-medium text-neutral-700 mb-2">First Name</label>
+                                <input type="text" placeholder="First name" 
+                                       class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-neutral-700 mb-2">Last Name</label>
+                                <input type="text" placeholder="Last name" 
+                                       class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-neutral-700 mb-2">Email Address</label>
+                            <input type="email" placeholder="Enter your email" 
+                                   class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-neutral-700 mb-2">Password</label>
+                            <input type="password" placeholder="Create a password" 
+                                   class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-neutral-700 mb-2">Confirm Password</label>
+                            <input type="password" placeholder="Confirm your password" 
+                                   class="w-full px-4 py-3 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="flex items-center">
+                                <input type="checkbox" required class="w-4 h-4 text-primary border-neutral-300 rounded focus:ring-primary">
+                                <span class="ml-2 text-sm text-neutral-600">
+                                    I agree to the <a href="/terms" class="text-primary hover:underline">Terms of Service</a> 
+                                    and <a href="/privacy" class="text-primary hover:underline">Privacy Policy</a>
+                                </span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="w-4 h-4 text-primary border-neutral-300 rounded focus:ring-primary">
+                                <span class="ml-2 text-sm text-neutral-600">Subscribe to our newsletter for wellness tips and offers</span>
+                            </label>
+                        </div>
+                        <button class="w-full bg-primary hover:bg-primary-600 text-white font-semibold py-3 rounded-lg transition-colors">
+                            Create Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    {% block breadcrumb %}{% endblock %}
+
+    <!-- Main Content -->
+    <main>
+        <!-- Page Messages -->
+        {% if messages %}
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                {% for message in messages %}
+                    <div class="mb-4 p-4 rounded-lg {% if message.tags == 'success' %}bg-success/10 text-success-800 border border-success/20{% elif message.tags == 'error' %}bg-danger/10 text-danger-800 border border-danger/20{% elif message.tags == 'warning' %}bg-warning/10 text-warning-800 border border-warning/20{% else %}bg-primary/10 text-primary-800 border border-primary/20{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+                            <i class="fas fa-leaf text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-heading font-bold">NaturalBio Ressources</span>
+                    </div>
+                    <p class="text-neutral-300 text-sm mb-4">
+                        Premium natural herbs, tisanes, and wellness products sourced directly from Benin and Africa.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook text-lg"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram text-lg"></i>
+                        </a>
+                        <a href="#" class="text-neutral-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-heading font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/about" class="text-neutral-300 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="/shop" class="text-neutral-300 hover:text-white transition-colors">Shop</a></li>
+                        <li><a href="/blog" class="text-neutral-300 hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="/contact" class="text-neutral-300 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="{% url 'faq' %}" class="text-neutral-300 hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Categories -->
+                <div>
+                    <h3 class="font-heading font-semibold mb-4">Categories</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors">Tisanes</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors">Essential Oils</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors">Powders</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors">Gift Sets</a></li>
+                        <li><a href="#" class="text-neutral-300 hover:text-white transition-colors">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="font-heading font-semibold mb-4">Customer Support</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="/privacy" class="text-neutral-300 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="/terms" class="text-neutral-300 hover:text-white transition-colors">Terms & Conditions</a></li>
+                        <li><a href="/returns" class="text-neutral-300 hover:text-white transition-colors">Returns & Refunds</a></li>
+                        <li><a href="/shipping" class="text-neutral-300 hover:text-white transition-colors">Shipping Info</a></li>
+                    </ul>
+                    <div class="mt-4">
+                        <p class="text-neutral-300 text-sm">Customer Service:</p>
+                        <p class="text-white font-medium">+229 XX XX XX XX</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-neutral-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-neutral-400 text-sm">© {% now "Y" %} NaturalBio. All rights reserved.</p>
+                <div class="flex items-center space-x-4 mt-4 md:mt-0">
+                    <span class="text-neutral-400 text-sm">Payment methods:</span>
+                    <div class="flex space-x-2">
+                        <div class="w-8 h-5 bg-neutral-700 rounded"></div>
+                        <div class="w-8 h-5 bg-neutral-700 rounded"></div>
+                        <div class="w-8 h-5 bg-neutral-700 rounded"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 bg-neutral-900 text-white p-4 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between">
+            <div class="mb-4 md:mb-0">
+                <p class="text-sm">
+                    We use cookies to enhance your browsing experience and analyze our traffic. 
+                    <a href="/privacy" class="underline hover:no-underline">Learn more</a>
+                </p>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="acceptCookies()" class="bg-primary hover:bg-primary-600 px-4 py-2 rounded text-sm font-medium transition-colors">
+                    Accept All
+                </button>
+                <button onclick="rejectCookies()" class="border border-neutral-600 hover:border-neutral-500 px-4 py-2 rounded text-sm font-medium transition-colors">
+                    Reject
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Cookie consent
+        function acceptCookies() {
+            localStorage.setItem('cookieConsent', 'accepted');
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+        
+        function rejectCookies() {
+            localStorage.setItem('cookieConsent', 'rejected');
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+        
+        // Hide banner if user has already made a choice
+        if (localStorage.getItem('cookieConsent')) {
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+        
+        // Cart functionality
+        function addToCart(productId, quantity = 1) {
+            // Simulate adding to cart
+            console.log(`Added product ${productId} to cart (qty: ${quantity})`);
+            
+            // Show toast notification
+            showToast('Product added to cart!', 'success');
+            
+            // Update cart count in header
+            updateCartCount();
+        }
+        
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-20 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg ${
+                type === 'success' ? 'bg-success text-white' : 
+                type === 'error' ? 'bg-danger text-white' : 
+                'bg-primary text-white'
+            }`;
+            toast.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+        
+        function updateCartCount() {
+            // This would typically fetch from localStorage or server
+            // For demo purposes, just increment
+            const cartBadge = document.querySelector('.fa-shopping-bag').nextElementSibling;
+            const currentCount = parseInt(cartBadge.textContent);
+            cartBadge.textContent = currentCount + 1;
+        }
+        
+        // Mobile search toggle
+        function toggleMobileSearch() {
+            const mobileSearch = document.getElementById('mobile-search');
+            if (mobileSearch.classList.contains('hidden')) {
+                mobileSearch.classList.remove('hidden');
+                // Focus on the search input
+                setTimeout(() => {
+                    mobileSearch.querySelector('input').focus();
+                }, 100);
+            } else {
+                mobileSearch.classList.add('hidden');
+            }
+        }
+        
+        // Mobile sidebar toggle
+        function toggleMobileSidebar() {
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            if (mobileSidebar.classList.contains('hidden')) {
+                mobileSidebar.classList.remove('hidden');
+                // Prevent body scroll when sidebar is open
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileSidebar.classList.add('hidden');
+                // Restore body scroll
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // Cart sidebar toggle
+        function toggleCartSidebar() {
+            const cartSidebar = document.getElementById('cart-sidebar');
+            if (cartSidebar.classList.contains('hidden')) {
+                cartSidebar.classList.remove('hidden');
+                // Prevent body scroll when sidebar is open
+                document.body.style.overflow = 'hidden';
+            } else {
+                cartSidebar.classList.add('hidden');
+                // Restore body scroll
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // Authentication modal toggle
+        function toggleAuthModal() {
+            const authModal = document.getElementById('auth-modal');
+            if (authModal.classList.contains('hidden')) {
+                authModal.classList.remove('hidden');
+                // Prevent body scroll when modal is open
+                document.body.style.overflow = 'hidden';
+                // Reset to login tab
+                switchAuthTab('login');
+            } else {
+                authModal.classList.add('hidden');
+                // Restore body scroll
+                document.body.style.overflow = '';
+            }
+        }
+        
+        // Switch between login and signup tabs
+        function switchAuthTab(tab) {
+            const loginTab = document.getElementById('login-tab');
+            const signupTab = document.getElementById('signup-tab');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            
+            if (tab === 'login') {
+                // Update tabs
+                loginTab.classList.remove('border-transparent', 'text-neutral-600');
+                loginTab.classList.add('border-primary', 'text-primary');
+                signupTab.classList.remove('border-primary', 'text-primary');
+                signupTab.classList.add('border-transparent', 'text-neutral-600');
+                
+                // Update forms
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else if (tab === 'signup') {
+                // Update tabs
+                signupTab.classList.remove('border-transparent', 'text-neutral-600');
+                signupTab.classList.add('border-primary', 'text-primary');
+                loginTab.classList.remove('border-primary', 'text-primary');
+                loginTab.classList.add('border-transparent', 'text-neutral-600');
+                
+                // Update forms
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+        }
+        
+        // Global function to update cart count badge (for wishlist and other pages)
+        function updateGlobalCartCount() {
+            // This would be called from individual pages to update the global cart count
+            updateCartCount();
+        }
+        
+        // Global function to update wishlist count badge
+        function updateGlobalWishlistCount() {
+            // This would typically fetch from localStorage or server
+            // For demo purposes, just update with current count
+            const wishlistBadge = document.querySelector('.fa-heart').nextElementSibling;
+            if (wishlistBadge) {
+                // This would be dynamically calculated
+                // wishlistBadge.textContent = actualWishlistCount;
+            }
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

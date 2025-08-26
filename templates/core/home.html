@@ -1,0 +1,607 @@
+{% extends 'base.html' %}
+
+{% block title %}NaturalBio - Premium Natural Herbs & Wellness Products{% endblock %}
+
+{% block meta_description %}Discover premium natural herbs, organic tisanes, essential oils and wellness products from Benin. 100% natural, traceable and sustainable.{% endblock %}
+
+{% block extra_head %}
+<style>
+    .hero-indicator.active {
+        background-color: rgba(255, 255, 255, 0.9) !important;
+    }
+    
+    .hero-slide {
+        transition: opacity 1s ease-in-out;
+    }
+    
+    .hero-slide.active {
+        opacity: 1 !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative h-[70vh] overflow-hidden text-white">
+    <!-- Background Images -->
+    <div class="absolute inset-0">
+        <!-- Image 1 - Moringa plantation -->
+        <div class="hero-slide active absolute inset-0 bg-cover bg-center transition-opacity duration-1000" 
+             style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1574263867128-ca3d15e95bb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+        </div>
+        
+        <!-- Image 2 - Traditional herbs and spices -->
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" 
+             style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+        </div>
+        
+        <!-- Image 3 - African woman harvesting herbs -->
+        <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" 
+             style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')">
+        </div>
+    </div>
+    
+    <!-- Slide Indicators -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+        <div class="flex space-x-3">
+            <button onclick="goToSlide(0)" class="hero-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors active"></button>
+            <button onclick="goToSlide(1)" class="hero-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors"></button>
+            <button onclick="goToSlide(2)" class="hero-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors"></button>
+        </div>
+    </div>
+    
+    <!-- Content -->
+    <div class="relative z-10 flex items-center h-full">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6 leading-tight">
+                    Pure Natural Herbs
+                    <span class="block text-accent">From Nature's Heart</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-white/90">
+                    Discover authentic herbal remedies, organic tisanes, and premium wellness products sourced directly from Benin and West Africa.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="/shop" class="inline-flex items-center justify-center px-8 py-4 bg-white text-primary font-semibold rounded-lg hover:bg-neutral-100 transition-colors">
+                        Shop Now
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="/about" class="inline-flex items-center justify-center px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-primary transition-colors">
+                        Our Story
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Indicators -->
+<section class="bg-neutral-100 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-leaf text-primary text-xl"></i>
+                </div>
+                <h3 class="font-heading font-semibold text-neutral-900 mb-1">100% Natural</h3>
+                <p class="text-sm text-neutral-600">Pure organic herbs</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-certificate text-primary text-xl"></i>
+                </div>
+                <h3 class="font-heading font-semibold text-neutral-900 mb-1">Certified Quality</h3>
+                <p class="text-sm text-neutral-600">Traceable sourcing</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-shipping-fast text-primary text-xl"></i>
+                </div>
+                <h3 class="font-heading font-semibold text-neutral-900 mb-1">Fast Delivery</h3>
+                <p class="text-sm text-neutral-600">Nationwide shipping</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                    <i class="fas fa-user-md text-primary text-xl"></i>
+                </div>
+                <h3 class="font-heading font-semibold text-neutral-900 mb-1">Expert Advice</h3>
+                <p class="text-sm text-neutral-600">Usage guidance</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Categories -->
+<section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-neutral-900 mb-4">
+                Shop by Category
+            </h2>
+            <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+                Explore our carefully curated selection of natural herbs and wellness products
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Tisanes -->
+            <a href="/category/tisanes" class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary/5 to-primary/10 p-8 hover:shadow-lg transition-all duration-300">
+                <div class="absolute top-4 right-4 w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-mug-hot text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-heading font-bold text-neutral-900 mb-3">Herbal Tisanes</h3>
+                <p class="text-neutral-600 mb-4">Soothing blends for relaxation, digestion, and wellness</p>
+                <div class="flex items-center text-primary font-semibold">
+                    <span>Browse Tisanes</span>
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </a>
+
+            <!-- Essential Oils -->
+            <a href="/category/oils" class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-accent/20 to-accent/30 p-8 hover:shadow-lg transition-all duration-300">
+                <div class="absolute top-4 right-4 w-16 h-16 bg-white/80 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-tint text-primary text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-heading font-bold text-neutral-900 mb-3">Essential Oils</h3>
+                <p class="text-neutral-600 mb-4">Pure, concentrated essences for aromatherapy and skincare</p>
+                <div class="flex items-center text-primary font-semibold">
+                    <span>Browse Oils</span>
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </a>
+
+            <!-- Herbal Powders -->
+            <a href="/category/powders" class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-warning/5 to-warning/10 p-8 hover:shadow-lg transition-all duration-300">
+                <div class="absolute top-4 right-4 w-16 h-16 bg-warning/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-mortar-pestle text-warning text-2xl"></i>
+                </div>
+                <h3 class="text-2xl font-heading font-bold text-neutral-900 mb-3">Herbal Powders</h3>
+                <p class="text-neutral-600 mb-4">Ground herbs for traditional preparations and smoothies</p>
+                <div class="flex items-center text-primary font-semibold">
+                    <span>Browse Powders</span>
+                    <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Best Sellers -->
+<section class="py-16 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-neutral-900 mb-4">
+                Best Sellers
+            </h2>
+            <p class="text-lg text-neutral-600">
+                Our most popular natural products loved by customers
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- Product Card 1 -->
+            <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300&h=200&fit=crop&crop=center" 
+                         alt="Moringa Powder" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-3 left-3 space-y-1">
+                        <span class="bg-success text-white text-xs px-2 py-1 rounded-full font-medium">Organic</span>
+                        <span class="bg-danger text-white text-xs px-2 py-1 rounded-full font-medium">-20%</span>
+                    </div>
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center transition-colors">
+                        <i class="far fa-heart text-neutral-600 hover:text-danger"></i>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-heading font-semibold text-lg mb-1">Moringa Powder</h3>
+                    <p class="text-neutral-600 text-sm mb-2">Pure organic moringa leaf powder</p>
+                    <div class="flex items-center mb-3">
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                        </div>
+                        <span class="text-neutral-500 text-sm ml-2">(47 reviews)</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-lg font-bold text-primary">$28.99</span>
+                            <div class="text-xs text-neutral-400 line-through">$36.99</div>
+                        </div>
+                        <button onclick="addToCart('moringa-powder')" class="bg-primary hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300&h=200&fit=crop&crop=center" 
+                         alt="Digestive Tisane" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-3 left-3">
+                        <span class="bg-success text-white text-xs px-2 py-1 rounded-full font-medium">Organic</span>
+                    </div>
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center transition-colors">
+                        <i class="far fa-heart text-neutral-600 hover:text-danger"></i>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-heading font-semibold text-lg mb-1">Digestive Tisane</h3>
+                    <p class="text-neutral-600 text-sm mb-2">Blend of ginger, mint and hibiscus</p>
+                    <div class="flex items-center mb-3">
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="far fa-star text-neutral-300 text-xs"></i>
+                        </div>
+                        <span class="text-neutral-500 text-sm ml-2">(32 reviews)</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-primary">$18.99</span>
+                        <button onclick="addToCart('digestive-tisane')" class="bg-primary hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&h=200&fit=crop&crop=center" 
+                         alt="Shea Butter Oil" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-3 left-3 space-y-1">
+                        <span class="bg-success text-white text-xs px-2 py-1 rounded-full font-medium">Organic</span>
+                        <span class="bg-primary text-white text-xs px-2 py-1 rounded-full font-medium">NEW</span>
+                    </div>
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center transition-colors">
+                        <i class="far fa-heart text-neutral-600 hover:text-danger"></i>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-heading font-semibold text-lg mb-1">Shea Butter Oil</h3>
+                    <p class="text-neutral-600 text-sm mb-2">Pure unrefined shea oil for skincare</p>
+                    <div class="flex items-center mb-3">
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                        </div>
+                        <span class="text-neutral-500 text-sm ml-2">(18 reviews)</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-primary">$34.99</span>
+                        <button onclick="addToCart('shea-oil')" class="bg-primary hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="bg-white border border-neutral-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow group">
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=300&h=200&fit=crop&crop=center" 
+                         alt="Wellness Bundle" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="absolute top-3 left-3">
+                        <span class="bg-warning text-white text-xs px-2 py-1 rounded-full font-medium">Bundle</span>
+                    </div>
+                    <button class="absolute top-3 right-3 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center transition-colors">
+                        <i class="far fa-heart text-neutral-600 hover:text-danger"></i>
+                    </button>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-heading font-semibold text-lg mb-1">Wellness Bundle</h3>
+                    <p class="text-neutral-600 text-sm mb-2">Complete starter kit for wellness</p>
+                    <div class="flex items-center mb-3">
+                        <div class="flex items-center space-x-1">
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="fas fa-star text-warning text-xs"></i>
+                            <i class="far fa-star text-neutral-300 text-xs"></i>
+                        </div>
+                        <span class="text-neutral-500 text-sm ml-2">(25 reviews)</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-lg font-bold text-primary">$89.99</span>
+                        <button onclick="addToCart('wellness-bundle')" class="bg-primary hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="/shop" class="inline-flex items-center px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary-600 transition-colors">
+                View All Products
+                <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Customer Reviews -->
+<section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-neutral-900 mb-4">
+                What Our Customers Say
+            </h2>
+            <p class="text-lg text-neutral-600">
+                Verified reviews from satisfied customers
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Review 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-neutral-100">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-warning text-sm mr-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-sm text-neutral-500">Verified Purchase</span>
+                </div>
+                <p class="text-neutral-700 mb-4">
+                    "The moringa powder is absolutely amazing! I've been using it in my smoothies for a month and feel so much more energized. The quality is exceptional."
+                </p>
+                <div class="flex items-center">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b3c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" 
+                         alt="Aminata - Customer" 
+                         class="w-10 h-10 rounded-full object-cover mr-3">
+                    <div>
+                        <p class="font-semibold text-neutral-900 text-sm">Aminata</p>
+                        <p class="text-neutral-500 text-sm">Cotonou, Benin</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-neutral-100">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-warning text-sm mr-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-sm text-neutral-500">Verified Purchase</span>
+                </div>
+                <p class="text-neutral-700 mb-4">
+                    "Fast delivery and excellent packaging. The digestive tisane has helped so much with my digestion issues. Highly recommended!"
+                </p>
+                <div class="flex items-center">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" 
+                         alt="Kofi - Customer" 
+                         class="w-10 h-10 rounded-full object-cover mr-3">
+                    <div>
+                        <p class="font-semibold text-neutral-900 text-sm">Kofi</p>
+                        <p class="text-neutral-500 text-sm">Porto-Novo, Benin</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-neutral-100">
+                <div class="flex items-center mb-4">
+                    <div class="flex text-warning text-sm mr-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <span class="text-sm text-neutral-500">Verified Purchase</span>
+                </div>
+                <p class="text-neutral-700 mb-4">
+                    "Great customer service and authentic products. The shea oil is pure and works wonderfully for my skin. Will definitely order again."
+                </p>
+                <div class="flex items-center">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" 
+                         alt="Fatou - Customer" 
+                         class="w-10 h-10 rounded-full object-cover mr-3">
+                    <div>
+                        <p class="font-semibold text-neutral-900 text-sm">Fatou</p>
+                        <p class="text-neutral-500 text-sm">Parakou, Benin</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section class="py-16 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-neutral-900 mb-4">
+                Our Blog
+            </h2>
+            <p class="text-lg text-neutral-600">
+                Latest insights on natural wellness, herbal wisdom, and healthy living
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- Blog Post 1 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div class="aspect-video bg-neutral-100 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1570197788417-0e82375c9371?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Natural herbs preparation guide" 
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="p-4">
+                    <div class="text-xs text-primary font-medium mb-2">WELLNESS GUIDE</div>
+                    <h3 class="font-heading font-semibold text-neutral-900 mb-2 text-sm sm:text-base">5 Ways to Use Moringa Daily</h3>
+                    <p class="text-neutral-600 text-xs sm:text-sm mb-3">Discover simple ways to incorporate this superfood into your routine...</p>
+                    <div class="flex items-center text-xs text-neutral-500">
+                        <span>Jan 15, 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>3 min read</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 2 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div class="aspect-video bg-neutral-100 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Herbal tea brewing methods" 
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="p-4">
+                    <div class="text-xs text-primary font-medium mb-2">BREWING TIPS</div>
+                    <h3 class="font-heading font-semibold text-neutral-900 mb-2 text-sm sm:text-base">Perfect Tisane Brewing</h3>
+                    <p class="text-neutral-600 text-xs sm:text-sm mb-3">Master the art of brewing herbal tisanes for maximum benefits...</p>
+                    <div class="flex items-center text-xs text-neutral-500">
+                        <span>Jan 12, 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>5 min read</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 3 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div class="aspect-video bg-neutral-100 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="African medicinal plants research" 
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="p-4">
+                    <div class="text-xs text-primary font-medium mb-2">RESEARCH</div>
+                    <h3 class="font-heading font-semibold text-neutral-900 mb-2 text-sm sm:text-base">Science Behind Herbs</h3>
+                    <p class="text-neutral-600 text-xs sm:text-sm mb-3">How modern research validates traditional herbal medicine...</p>
+                    <div class="flex items-center text-xs text-neutral-500">
+                        <span>Jan 10, 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>7 min read</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Blog Post 4 -->
+            <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div class="aspect-video bg-neutral-100 relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1585411241861-1bb66ea48bad?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Natural skincare with herbs" 
+                         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                </div>
+                <div class="p-4">
+                    <div class="text-xs text-primary font-medium mb-2">SKINCARE</div>
+                    <h3 class="font-heading font-semibold text-neutral-900 mb-2 text-sm sm:text-base">Natural Beauty Secrets</h3>
+                    <p class="text-neutral-600 text-xs sm:text-sm mb-3">Unlock the power of African botanicals for radiant skin...</p>
+                    <div class="flex items-center text-xs text-neutral-500">
+                        <span>Jan 8, 2024</span>
+                        <span class="mx-2">•</span>
+                        <span>4 min read</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="{% url 'blog' %}" class="inline-flex items-center px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary-600 transition-colors">
+                View All Articles
+                <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter Signup -->
+<section class="py-16 bg-neutral-900 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-heading font-bold mb-4">
+            Stay Updated on Natural Wellness
+        </h2>
+        <p class="text-xl text-neutral-300 mb-8">
+            Get the latest tips, recipes, and exclusive offers delivered to your inbox.
+        </p>
+        <div class="max-w-md mx-auto">
+            <div class="flex flex-col sm:flex-row gap-4">
+                <input type="email" placeholder="Enter your email" 
+                       class="flex-1 px-6 py-3 rounded-lg border border-neutral-600 bg-neutral-800 text-white placeholder-neutral-400 focus:ring-2 focus:ring-primary focus:border-transparent">
+                <button class="px-8 py-3 bg-primary text-white font-semibold rounded-lg hover:bg-primary-600 transition-colors">
+                    Subscribe
+                </button>
+            </div>
+            <p class="text-sm text-neutral-400 mt-4">
+                No spam. Unsubscribe anytime. Read our 
+                <a href="/privacy" class="underline hover:no-underline">Privacy Policy</a>.
+            </p>
+        </div>
+    </div>
+</section>
+
+{% block extra_js %}
+<script>
+// Hero slideshow functionality
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const indicators = document.querySelectorAll('.hero-indicator');
+const totalSlides = slides.length;
+
+// Auto-advance slideshow every 20 seconds
+let slideInterval = setInterval(nextSlide, 20000);
+
+function showSlide(index) {
+    // Remove active class from all slides and indicators
+    slides.forEach(slide => {
+        slide.classList.remove('active');
+        slide.style.opacity = '0';
+    });
+    indicators.forEach(indicator => indicator.classList.remove('active'));
+    
+    // Show current slide
+    slides[index].classList.add('active');
+    slides[index].style.opacity = '1';
+    indicators[index].classList.add('active');
+    
+    currentSlide = index;
+}
+
+function nextSlide() {
+    const nextIndex = (currentSlide + 1) % totalSlides;
+    showSlide(nextIndex);
+}
+
+function goToSlide(index) {
+    // Clear the auto-advance timer and restart it
+    clearInterval(slideInterval);
+    showSlide(index);
+    slideInterval = setInterval(nextSlide, 20000);
+}
+
+// Initialize slideshow
+document.addEventListener('DOMContentLoaded', function() {
+    // Ensure first slide is visible
+    showSlide(0);
+});
+
+// Pause slideshow when tab is not visible (performance)
+document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+        clearInterval(slideInterval);
+    } else {
+        slideInterval = setInterval(nextSlide, 20000);
+    }
+});
+</script>
+{% endblock %}
+
+{% endblock %}
